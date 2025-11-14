@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Отчётность — DevOps система</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+<nav class="nav">
+<a href="/" class="logo">DevOps</a>
+<ul class="nav-list">
+<li><a href="index.htm">Сборки</a></li>
+<li><a aria-current="page" href="reports.htm">Отчёты</a></li>
+<li><a href="admin.htm">Админ</a></li>
+<li><a href="login.htm">Вход</a></li>
+<li><a href="register.htm">Регистрация</a></li>
+</ul>
+</nav>
+</header>
+
+<main class="container" role="main">
+<h1>Мониторинг и отчётность</h1>
+<p class="muted">Аналитика сборок, тестирования и развертываний.</p>
+
+<section class="card">
+<h2>Фильтр данных</h2>
+<form method="get" action="/reports">
+<div class="form-row">
+<label for="from">Период с</label>
+<input id="from" name="from" type="date" value="2024-01-01" required>
+</div>
+<div class="form-row">
+<label for="to">по</label>
+<input id="to" name="to" type="date" value="2024-01-15" required>
+</div>
+<div class="form-row">
+<label for="project">Проект</label>
+<select id="project" name="project_id">
+<option value="">Все проекты</option>
+<option value="1">Web Application</option>
+<option value="2">Mobile App</option>
+<option value="3">API Service</option>
+</select>
+</div>
+<div class="form-actions">
+<button class="btn primary" type="submit">Применить фильтры</button>
+<a class="btn link" href="reports.htm">Сбросить</a>
+</div>
+</form>
+</section>
+
+<section class="card">
+<h2>Статистика сборок</h2>
+<div class="table-scroll">
+<table class="table">
+<thead>
+<tr>
+<th>Проект</th>
+<th>Всего сборок</th>
+<th>Успешные</th>
+<th>Проваленные</th>
+<th>Среднее время</th>
+<th>Успешность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web Application</td>
+<td>24</td>
+<td><span class="badge ok">22</span></td>
+<td><span class="badge err">2</span></td>
+<td>14.5 мин</td>
+<td><span class="meter"><span style="width:92%"></span></span> 92%</td>
+</tr>
+<tr>
+<td>Mobile App</td>
+<td>18</td>
+<td><span class="badge ok">15</span></td>
+<td><span class="badge err">3</span></td>
+<td>9.2 мин</td>
+<td><span class="meter"><span style="width:83%"></span></span> 83%</td>
+</tr>
+<tr>
+<td>API Service</td>
+<td>31</td>
+<td><span class="badge ok">29</span></td>
+<td><span class="badge err">2</span></td>
+<td>6.8 мин</td>
+<td><span class="meter"><span style="width:94%"></span></span> 94%</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td class="right"><strong>Итого:</strong></td>
+<td><strong>73</strong></td>
+<td><strong>66</strong></td>
+<td><strong>7</strong></td>
+<td><strong>10.2 мин</strong></td>
+<td><strong>90%</strong></td>
+</tr>
+</tfoot>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>Результаты тестирования</h2>
+<div class="table-scroll">
+<table class="table">
+<thead>
+<tr>
+<th>Сборка</th>
+<th>Проект</th>
+<th>Окружение</th>
+<th>Тип тестов</th>
+<th>Статус</th>
+<th>Пройдено</th>
+<th>Провалено</th>
+<th>Пропущено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#1025</td>
+<td>Web Application</td>
+<td>staging</td>
+<td>e2e</td>
+<td><span class="badge ok">passed</span></td>
+<td>156</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>#1024</td>
+<td>Mobile App</td>
+<td>testing</td>
+<td>integration</td>
+<td><span class="badge err">failed</span></td>
+<td>89</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>#1023</td>
+<td>API Service</td>
+<td>staging</td>
+<td>unit</td>
+<td><span class="badge ok">passed</span></td>
+<td>234</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>История развертываний</h2>
+<div class="table-scroll">
+<table class="table">
+<thead>
+<tr>
+<th>Реліз</th>
+<th>Окружение</th>
+<th>Статус</th>
+<th>Время начала</th>
+<th>Длительность</th>
+<th>Инициатор</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.2.0</td>
+<td>staging</td>
+<td><span class="badge ok">success</span></td>
+<td>2024-01-15 14:30</td>
+<td>3 мин 45 сек</td>
+<td>alex_dev</td>
+</tr>
+<tr>
+<td>v2.0.1</td>
+<td>production</td>
+<td><span class="badge ok">success</span></td>
+<td>2024-01-14 22:00</td>
+<td>8 мин 12 сек</td>
+<td>maria_ops</td>
+</tr>
+<tr>
+<td>v1.9.5</td>
+<td>staging</td>
+<td><span class="badge err">failed</span></td>
+<td>2024-01-13 16:45</td>
+<td>2 мин 18 сек</td>
+<td>ivan_qa</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>Экспорт отчетов</h2>
+<div class="form-actions">
+<a class="btn primary" href="/reports/export/builds/csv">Экспорт сборок (CSV)</a>
+<a class="btn primary" href="/reports/export/tests/csv">Экспорт тестов (CSV)</a>
+<a class="btn link" href="/reports/export/full/xlsx">Полный отчет (XLSX)</a>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<small>© DevOps System, 2025</small>
+</footer>
+</body>
+</html>

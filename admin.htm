@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Админ-панель — DevOps система</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+<nav class="nav">
+<a href="/" class="logo">DevOps</a>
+<ul class="nav-list">
+<li><a href="index.htm">Сборки</a></li>
+<li><a href="reports.htm">Отчёты</a></li>
+<li><a aria-current="page" href="admin.htm">Админ</a></li>
+<li><a href="login.htm">Вход</a></li>
+<li><a href="register.htm">Регистрация</a></li>
+</ul>
+</nav>
+</header>
+
+<main class="container" role="main">
+<h1>Административная панель</h1>
+<p class="muted">Управление пользователями, настройками системы и интеграциями.</p>
+
+<section class="card">
+<h2>Безопасность системы</h2>
+<form method="post" action="/admin/security" class="grid-2">
+<div class="form-row">
+<label for="min_length">Минимальная длина пароля</label>
+<input id="min_length" name="min_length" type="number" min="6" max="64" value="8" required>
+</div>
+<div class="form-row">
+<label class="checkbox">
+<input type="checkbox" name="require_digits" checked>
+<span>Требовать цифры в пароле</span>
+</label>
+</div>
+<div class="form-row">
+<label class="checkbox">
+<input type="checkbox" name="require_upper" checked>
+<span>Требовать заглавные буквы</span>
+</label>
+</div>
+<div class="form-row">
+<label for="lock_threshold">Блокировка после неудачных попыток</label>
+<input id="lock_threshold" name="lock_threshold" type="number" min="3" max="20" value="5" required>
+</div>
+<div class="form-actions">
+<button class="btn primary" type="submit">Сохранить настройки</button>
+</div>
+<input type="hidden" name="csrf_token" value="[[csrf]]">
+</form>
+</section>
+
+<section class="card">
+<h2>Управление проектами</h2>
+<div class="table-scroll">
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Название</th>
+<th>Репозиторий</th>
+<th>Ветка по умолчанию</th>
+<th>Статус</th>
+<th>Действия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Web Application</td>
+<td>https://github.com/company/web-app</td>
+<td>main</td>
+<td><span class="badge ok">active</span></td>
+<td>
+<button class="btn link">Редактировать</button>
+</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Mobile App</td>
+<td>https://github.com/company/mobile-app</td>
+<td>develop</td>
+<td><span class="badge ok">active</span></td>
+<td>
+<button class="btn link">Редактировать</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<form method="post" action="/admin/projects/create" class="grid-2" style="margin-top:1rem">
+<div class="form-row">
+<label for="proj_name">Название проекта</label>
+<input id="proj_name" name="name" type="text" required placeholder="Новый проект">
+</div>
+<div class="form-row">
+<label for="proj_repo">URL репозитория</label>
+<input id="proj_repo" name="repository_url" type="url" required placeholder="https://github.com/...">
+</div>
+<div class="form-actions">
+<button class="btn primary" type="submit">Добавить проект</button>
+</div>
+</form>
+</section>
+
+<section class="card">
+<h2>Интеграции CI/CD</h2>
+<div class="table-scroll">
+<table class="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Тип</th>
+<th>Название</th>
+<th>Статус</th>
+<th>Последняя проверка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>git</td>
+<td>GitHub Webhooks</td>
+<td><span class="badge ok">active</span></td>
+<td>2 мин назад</td>
+</tr>
+<tr>
+<td>2</td>
+<td>registry</td>
+<td>Docker Registry</td>
+<td><span class="badge ok">active</span></td>
+<td>5 мин назад</td>
+</tr>
+<tr>
+<td>3</td>
+<td>artifact</td>
+<td>Nexus Repository</td>
+<td><span class="badge warn">degraded</span></td>
+<td>15 мин назад</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<form method="post" action="/admin/integrations/save" class="grid-2" style="margin-top:1rem">
+<div class="form-row">
+<label for="int_type">Тип интеграции</label>
+<select id="int_type" name="type" required>
+<option value="">Выберите тип</option>
+<option value="git">Git репозиторий</option>
+<option value="registry">Docker Registry</option>
+<option value="artifact">Хранилище артефактов</option>
+<option value="notification">Уведомления</option>
+</select>
+</div>
+<div class="form-row">
+<label for="int_name">Название</label>
+<input id="int_name" name="name" type="text" required placeholder="Название интеграции">
+</div>
+<div class="form-row">
+<label for="int_config">Конфигурация (JSON)</label>
+<textarea id="int_config" name="config" rows="4" required 
+placeholder='{"url": "https://...", "token": "***"}'></textarea>
+</div>
+<div class="form-actions">
+<button class="btn primary" type="submit">Сохранить интеграцию</button>
+</div>
+</form>
+</section>
+
+<section class="card">
+<h2>Управление пользователями</h2>
+<div class="table-scroll">
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Логин</th>
+<th>ФИО</th>
+<th>Должность</th>
+<th>Роль</th>
+<th>Статус</th>
+<th>Действия</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>admin</td>
+<td>Администратор Системы</td>
+<td>System Administrator</td>
+<td>admin</td>
+<td><span class="badge ok">active</span></td>
+<td>
+<button class="btn link">Редактировать</button>
+</td>
+</tr>
+<tr>
+<td>2</td>
+<td>alex_dev</td>
+<td>Алексей Петров</td>
+<td>Senior Developer</td>
+<td>developer</td>
+<td><span class="badge ok">active</span></td>
+<td>
+<button class="btn link">Редактировать</button>
+</td>
+</tr>
+<tr>
+<td>3</td>
+<td>maria_ops</td>
+<td>Мария Сидорова</td>
+<td>DevOps Engineer</td>
+<td>devops</td>
+<td><span class="badge ok">active</span></td>
+<td>
+<button class="btn link">Редактировать</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>Резервное копирование</h2>
+<form method="post" action="/admin/backup/settings" class="grid-2">
+<div class="form-row">
+<label class="checkbox">
+<input type="checkbox" name="backup_enabled" checked>
+<span>Включить автоматическое копирование</span>
+</label>
+</div>
+<div class="form-row">
+<label for="retention">Хранение копий (дней)</label>
+<input id="retention" name="retention_days" type="number" min="1" max="365" value="30" required>
+</div>
+<div class="form-actions">
+<button class="btn primary" type="submit">Сохранить настройки</button>
+<a class="btn link" href="/admin/backup/run">Создать бэкап сейчас</a>
+</div>
+</form>
+
+<h3 style="margin-top:1.25rem">Журнал бэкапов</h3>
+<div class="table-scroll">
+<table class="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Время начала</th>
+<th>Статус</th>
+<th>Размер</th>
+<th>Сообщение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>58</td>
+<td>2024-01-15 03:00</td>
+<td><span class="badge ok">success</span></td>
+<td>245 MB</td>
+<td>Резервная копия создана успешно</td>
+</tr>
+<tr>
+<td>57</td>
+<td>2024-01-14 03:00</td>
+<td><span class="badge err">failed</span></td>
+<td>—</td>
+<td>Ошибка подключения к БД</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<small>© DevOps System, 2025</small>
+</footer>
+</body>
+</html>
